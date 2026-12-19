@@ -1,0 +1,11 @@
+(import ../faker/core)
+(import ../faker/lorem)
+
+(core/seed! 5)
+(assert (= 4 (length (string/split " " (lorem/words 4)))) "words")
+(def s (lorem/sentence 5))
+(assert (string/has-suffix? "." s) "sentence ends with a dot")
+(assert (<= 65 (first s) 90) "sentence capitalized")
+(assert (= 3 (length (string/split "\n" (lorem/paragraphs 3)))) "paragraphs")
+(assert (= 3 (length (string/split "-" (lorem/slug)))) "slug")
+(assert (= 2 (length (string/split "\n" (lorem/lines 2)))) "lines")

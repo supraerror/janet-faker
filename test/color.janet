@@ -1,0 +1,10 @@
+(import ../faker/core)
+(import ../faker/color)
+
+(core/seed! 6)
+(assert (peg/match ~(* "#" (6 :h) -1) (color/rgb)) "hex")
+(assert (peg/match ~(* "rgb(" :d+ ", " :d+ ", " :d+ ")" -1) (color/rgb :format :css)) "css")
+(def [r g b] (color/rgb :format :decimal))
+(assert (all |(<= 0 $ 255) [r g b]) "decimal")
+(assert (peg/match ~(* "hsl(" :d+ ", " :d+ "%, " :d+ "%)" -1) (color/hsl :format :css)) "hsl css")
+(core/with-locale :fr (assert (string? (color/human)) "fr color"))

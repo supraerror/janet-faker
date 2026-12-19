@@ -1,0 +1,5 @@
+#!/usr/bin/env janet
+(import faker/cli)
+
+(defn main [_ & args]
+  (os/exit (cli/run args)))

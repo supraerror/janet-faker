@@ -1,0 +1,12 @@
+(import ../faker/core)
+(import ../faker/git)
+
+(core/seed! 15)
+(assert (peg/match ~(* (some :a) "/" (some :a) "-" (some :a) -1) (git/branch)) "branch")
+(assert (peg/match ~(* (40 :h) -1) (git/commit-sha)) "sha")
+(assert (= 7 (length (git/commit-sha :length 7))) "short sha")
+(assert (= 3 (length (string/split " " (git/commit-message)))) "message")
+(assert (peg/match ~(* (3 :a) " " (3 :a) " " :d+ " " :d :d ":" :d :d ":" :d :d " " (4 :d) " +0000" -1)
+                   (git/commit-date)) "commit date")
+(def e (git/commit-entry))
+(assert (and (string/has-prefix? "commit " e) (string/find "\nAuthor: " e) (string/find "\nDate:   " e)) "entry")

@@ -1,0 +1,22 @@
+(import ./person)
+(import ./lorem)
+(import ./word)
+(import ./internet)
+(import ./location)
+(import ./phone)
+(import ./date)
+(import ./company)
+(import ./color)
+(import ./commerce)
+
+(def locale
+  {:person person/data
+   :lorem lorem/data
+   :word word/data
+   :internet internet/data
+   :location location/data
+   :phone phone/data
+   :date date/data
+   :company company/data
+   :color color/data
+   :commerce commerce/data})

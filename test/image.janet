@@ -1,0 +1,10 @@
+(import ../faker/core)
+(import ../faker/image)
+
+(core/seed! 2)
+(assert (peg/match ~(* "https://picsum.photos/seed/" :d+ "/300/200" -1) (image/url :width 300 :height 200)) "url")
+(assert (string/has-suffix? "?grayscale&blur=2" (image/url :grayscale true :blur 2)) "url params")
+(assert (string/has-prefix? "https://avatars." (image/avatar)) "avatar")
+(def d (image/data-uri :width 10 :height 10 :color "red"))
+(assert (string/has-prefix? "data:image/svg+xml;charset=UTF-8,%3Csvg" d) "data uri")
+(assert (not (string/find " " d)) "data uri is escaped")
